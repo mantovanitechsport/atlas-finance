@@ -28,12 +28,16 @@ while True:
     if opcao == "1":
         descricao = input("Descrição da receita: ")
         valor = float(input("Valor: "))
-        cadastrar_receita(descricao, valor)
+        categoria = input("Categoria: ")
+        data = input("Data: ")
+        cadastrar_receita(descricao, valor, categoria, data)
 
     elif opcao == "2":
         descricao = input("Descrição da despesa: ")
         valor = float(input("Valor: "))
-        cadastrar_despesa(descricao, valor)
+        categoria = input("Categoria: ")
+        data = input("Data: ")
+        cadastrar_despesa(descricao, valor, categoria, data)
 
     elif opcao == "3":
         receitas = listar_receitas()
@@ -48,6 +52,8 @@ while True:
                 print(f"ID: {receita[0]}")
                 print(f"Descrição: {receita[1]}")
                 print(f"Valor: R$ {receita[2]:.2f}")
+                print(f"Categoria: {receita[3]}")
+                print(f"Data: {receita[4]}")
 
     elif opcao == "4":
         despesas = listar_despesas()
@@ -62,6 +68,8 @@ while True:
                 print(f"ID: {despesa[0]}")
                 print(f"Descrição: {despesa[1]}")
                 print(f"Valor: R$ {despesa[2]:.2f}")
+                print(f"Categoria: {despesa[3]}")
+                print(f"Data: {despesa[4]}")
 
     elif opcao == "5":
         receitas = total_receitas()
@@ -91,6 +99,8 @@ while True:
                 print(f"ID: {receita[0]}")
                 print(f"Descrição: {receita[1]}")
                 print(f"Valor: R$ {receita[2]:.2f}")
+                print(f"Categoria: {receita[3]}")
+                print(f"Data: {receita[4]}")
 
     elif opcao == "7":
         print("Até logo!")

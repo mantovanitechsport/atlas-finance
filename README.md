@@ -2,6 +2,8 @@
 
 Sistema de gestão financeira pessoal desenvolvido em Python.
 
+As receitas e despesas registram descrição, valor, categoria e data.
+
 ## Tecnologias
 
 - Python
@@ -19,8 +21,8 @@ Sistema de gestão financeira pessoal desenvolvido em Python.
 - [x] Estrutura inicial
 - [x] Git e GitHub
 - [x] Organização do projeto
-- [ ] Categorias
-- [ ] Datas
+- [x] Categorias
+- [x] Datas
 - [ ] Dashboard
 - [ ] Interface gráfica
 - [ ] Inteligência Artificial

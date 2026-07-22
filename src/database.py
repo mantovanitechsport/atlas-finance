@@ -22,7 +22,9 @@ def criar_banco():
         CREATE TABLE IF NOT EXISTS receitas (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             descricao TEXT NOT NULL,
-            valor REAL NOT NULL
+            valor REAL NOT NULL,
+            categoria TEXT NOT NULL,
+            data TEXT NOT NULL
         )
     """)
 
@@ -31,9 +33,25 @@ def criar_banco():
         CREATE TABLE IF NOT EXISTS despesas (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             descricao TEXT NOT NULL,
-            valor REAL NOT NULL
+            valor REAL NOT NULL,
+            categoria TEXT NOT NULL,
+            data TEXT NOT NULL
         )
     """)
+
+    # Atualiza bancos criados antes da inclusão de categoria e data.
+    for tabela in ("receitas", "despesas"):
+        colunas = [coluna[1] for coluna in cursor.execute(f"PRAGMA table_info({tabela})")]
+
+        if "categoria" not in colunas:
+            cursor.execute(
+                f"ALTER TABLE {tabela} ADD COLUMN categoria TEXT NOT NULL DEFAULT ''"
+            )
+
+        if "data" not in colunas:
+            cursor.execute(
+                f"ALTER TABLE {tabela} ADD COLUMN data TEXT NOT NULL DEFAULT ''"
+            )
 
     conexao.commit()
     conexao.close()
@@ -45,13 +63,13 @@ def criar_banco():
 # RECEITAS
 # ============================
 
-def cadastrar_receita(descricao, valor):
+def cadastrar_receita(descricao, valor, categoria, data):
     conexao = conectar()
     cursor = conexao.cursor()
 
     cursor.execute(
-        "INSERT INTO receitas (descricao, valor) VALUES (?, ?)",
-        (descricao, valor)
+        "INSERT INTO receitas (descricao, valor, categoria, data) VALUES (?, ?, ?, ?)",
+        (descricao, valor, categoria, data)
     )
 
     conexao.commit()
@@ -90,13 +108,13 @@ def total_receitas():
 # DESPESAS
 # ============================
 
-def cadastrar_despesa(descricao, valor):
+def cadastrar_despesa(descricao, valor, categoria, data):
     conexao = conectar()
     cursor = conexao.cursor()
 
     cursor.execute(
-        "INSERT INTO despesas (descricao, valor) VALUES (?, ?)",
-        (descricao, valor)
+        "INSERT INTO despesas (descricao, valor, categoria, data) VALUES (?, ?, ?, ?)",
+        (descricao, valor, categoria, data)
     )
 
     conexao.commit()

@@ -1,20 +1,3 @@
-# VS Code
-.vscode/
-
-# Python
-__pycache__/
-*.py[cod]
-
-# Ambiente virtual
-.venv/
-venv/
-
-# SQLite
-*.db-journal
-
-# Sistema
-.DS_Store
-Thumbs.dbS
 # ==========================
 # VS Code
 # ==========================
@@ -38,6 +21,7 @@ env/
 # SQLite
 # ==========================
 *.db-journal
+database/atlas.db
 
 # ==========================
 # Sistema Operacional
