@@ -1,0 +1,19 @@
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+
+# Banco de Dados
+database/atlas.db
+
+# Sistema
+.DS_Store
+Thumbs.db
