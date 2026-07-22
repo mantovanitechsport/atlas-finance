@@ -1,0 +1,46 @@
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual
+.venv/
+venv/
+
+# SQLite
+*.db-journal
+
+# Sistema
+.DS_Store
+Thumbs.dbS
+# ==========================
+# VS Code
+# ==========================
+.vscode/
+
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ==========================
+# Ambientes Virtuais
+# ==========================
+.venv/
+venv/
+env/
+
+# ==========================
+# SQLite
+# ==========================
+*.db-journal
+
+# ==========================
+# Sistema Operacional
+# ==========================
+.DS_Store
+Thumbs.db
