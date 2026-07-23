@@ -13,6 +13,7 @@ from database import (
     pesquisar_receitas,
 )
 
+
 criar_banco()
 
 while True:
@@ -33,31 +34,20 @@ while True:
 
     opcao = input("\nEscolha uma opção: ")
 
-    # ==========================
-    # CADASTRAR RECEITA
-    # ==========================
     if opcao == "1":
         descricao = input("Descrição da receita: ")
         categoria = input("Categoria: ")
         data = input("Data (dd/mm/aaaa): ")
         valor = float(input("Valor: "))
-
         cadastrar_receita(descricao, categoria, data, valor)
 
-    # ==========================
-    # CADASTRAR DESPESA
-    # ==========================
     elif opcao == "2":
         descricao = input("Descrição da despesa: ")
         categoria = input("Categoria: ")
         data = input("Data (dd/mm/aaaa): ")
         valor = float(input("Valor: "))
-
         cadastrar_despesa(descricao, categoria, data, valor)
 
-    # ==========================
-    # LISTAR RECEITAS
-    # ==========================
     elif opcao == "3":
         receitas = listar_receitas()
 
@@ -74,9 +64,6 @@ while True:
                 print(f"Data: {receita[3]}")
                 print(f"Valor: R$ {receita[4]:.2f}")
 
-    # ==========================
-    # LISTAR DESPESAS
-    # ==========================
     elif opcao == "4":
         despesas = listar_despesas()
 
@@ -93,9 +80,6 @@ while True:
                 print(f"Data: {despesa[3]}")
                 print(f"Valor: R$ {despesa[4]:.2f}")
 
-    # ==========================
-    # RESUMO FINANCEIRO
-    # ==========================
     elif opcao == "5":
         receitas = total_receitas()
         despesas = total_despesas()
@@ -109,12 +93,8 @@ while True:
         print("------------------------------")
         print(f"Saldo Atual       : R$ {saldo:.2f}")
 
-    # ==========================
-    # PESQUISAR RECEITA
-    # ==========================
     elif opcao == "6":
         texto = input("Pesquisar: ")
-
         receitas = pesquisar_receitas(texto)
 
         print("\n===== RESULTADO =====")
@@ -130,47 +110,30 @@ while True:
                 print(f"Data: {receita[3]}")
                 print(f"Valor: R$ {receita[4]:.2f}")
 
-    # ==========================
-    # EDITAR RECEITA
-    # ==========================
     elif opcao == "7":
         id_receita = int(input("ID da receita: "))
         descricao = input("Nova descrição: ")
         categoria = input("Nova categoria: ")
         data = input("Nova data (dd/mm/aaaa): ")
         valor = float(input("Novo valor: "))
-
         editar_receita(id_receita, descricao, categoria, data, valor)
 
-    # ==========================
-    # EDITAR DESPESA
-    # ==========================
     elif opcao == "8":
         id_despesa = int(input("ID da despesa: "))
         descricao = input("Nova descrição: ")
         categoria = input("Nova categoria: ")
         data = input("Nova data (dd/mm/aaaa): ")
         valor = float(input("Novo valor: "))
-
         editar_despesa(id_despesa, descricao, categoria, data, valor)
 
-    # ==========================
-    # EXCLUIR RECEITA
-    # ==========================
     elif opcao == "9":
         id_receita = int(input("ID da receita: "))
         excluir_receita(id_receita)
 
-    # ==========================
-    # EXCLUIR DESPESA
-    # ==========================
     elif opcao == "10":
         id_despesa = int(input("ID da despesa: "))
         excluir_despesa(id_despesa)
 
-    # ==========================
-    # SAIR
-    # ==========================
     elif opcao == "11":
         print("Até logo!")
         break

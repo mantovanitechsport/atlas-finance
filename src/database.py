@@ -17,7 +17,6 @@ def criar_banco():
     conexao = conectar()
     cursor = conexao.cursor()
 
-    # Tabela de receitas
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS receitas (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,7 +27,6 @@ def criar_banco():
         )
     """)
 
-    # Tabela de despesas
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS despesas (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -85,7 +83,6 @@ def listar_receitas():
     cursor.execute(
         "SELECT id, descricao, categoria, data, valor FROM receitas ORDER BY id"
     )
-
     receitas = cursor.fetchall()
 
     conexao.close()
@@ -101,7 +98,6 @@ def editar_receita(id, descricao, categoria, data, valor):
         "UPDATE receitas SET descricao = ?, categoria = ?, data = ?, valor = ? WHERE id = ?",
         (descricao, categoria, data, valor, id)
     )
-
     receita_atualizada = cursor.rowcount > 0
 
     conexao.commit()
@@ -120,7 +116,6 @@ def excluir_receita(id):
     cursor = conexao.cursor()
 
     cursor.execute("DELETE FROM receitas WHERE id = ?", (id,))
-
     receita_excluida = cursor.rowcount > 0
 
     conexao.commit()
@@ -139,7 +134,6 @@ def total_receitas():
     cursor = conexao.cursor()
 
     cursor.execute("SELECT SUM(valor) FROM receitas")
-
     total = cursor.fetchone()[0]
 
     conexao.close()
@@ -173,7 +167,6 @@ def listar_despesas():
     cursor.execute(
         "SELECT id, descricao, categoria, data, valor FROM despesas ORDER BY id"
     )
-
     despesas = cursor.fetchall()
 
     conexao.close()
@@ -189,7 +182,6 @@ def editar_despesa(id, descricao, categoria, data, valor):
         "UPDATE despesas SET descricao = ?, categoria = ?, data = ?, valor = ? WHERE id = ?",
         (descricao, categoria, data, valor, id)
     )
-
     despesa_atualizada = cursor.rowcount > 0
 
     conexao.commit()
@@ -208,7 +200,6 @@ def excluir_despesa(id):
     cursor = conexao.cursor()
 
     cursor.execute("DELETE FROM despesas WHERE id = ?", (id,))
-
     despesa_excluida = cursor.rowcount > 0
 
     conexao.commit()
@@ -227,12 +218,13 @@ def total_despesas():
     cursor = conexao.cursor()
 
     cursor.execute("SELECT SUM(valor) FROM despesas")
-
     total = cursor.fetchone()[0]
 
     conexao.close()
 
     return total if total is not None else 0
+
+
 def pesquisar_receitas(texto):
     conexao = conectar()
     cursor = conexao.cursor()
@@ -241,7 +233,6 @@ def pesquisar_receitas(texto):
         "SELECT id, descricao, categoria, data, valor FROM receitas WHERE descricao LIKE ?",
         ("%" + texto + "%",)
     )
-
     receitas = cursor.fetchall()
 
     conexao.close()

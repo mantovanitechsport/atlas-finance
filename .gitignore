@@ -11,8 +11,9 @@ __pycache__/
 venv/
 env/
 
-# Banco de Dados
+# SQLite
 database/atlas.db
+*.db-journal
 
 # Sistema
 .DS_Store
