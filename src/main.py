@@ -4,10 +4,15 @@ from database import (
     cadastrar_despesa,
     listar_receitas,
     listar_despesas,
+    editar_receita,
+    editar_despesa,
+    excluir_receita,
+    excluir_despesa,
     total_receitas,
     total_despesas,
-    pesquisar_receitas
+    pesquisar_receitas,
 )
+
 
 criar_banco()
 
@@ -21,55 +26,59 @@ while True:
     print("4 - Listar Despesas")
     print("5 - Resumo Financeiro")
     print("6 - Pesquisar Receita")
-    print("7 - Sair")
+    print("7 - Editar Receita")
+    print("8 - Editar Despesa")
+    print("9 - Excluir Receita")
+    print("10 - Excluir Despesa")
+    print("11 - Sair")
 
     opcao = input("\nEscolha uma opção: ")
 
     if opcao == "1":
         descricao = input("Descrição da receita: ")
-        valor = float(input("Valor: "))
         categoria = input("Categoria: ")
-        data = input("Data: ")
-        cadastrar_receita(descricao, valor, categoria, data)
+        data = input("Data (dd/mm/aaaa): ")
+        valor = float(input("Valor: "))
+        cadastrar_receita(descricao, categoria, data, valor)
 
     elif opcao == "2":
         descricao = input("Descrição da despesa: ")
-        valor = float(input("Valor: "))
         categoria = input("Categoria: ")
-        data = input("Data: ")
-        cadastrar_despesa(descricao, valor, categoria, data)
+        data = input("Data (dd/mm/aaaa): ")
+        valor = float(input("Valor: "))
+        cadastrar_despesa(descricao, categoria, data, valor)
 
     elif opcao == "3":
         receitas = listar_receitas()
 
         print("\n===== RECEITAS =====")
 
-        if len(receitas) == 0:
+        if not receitas:
             print("Nenhuma receita cadastrada.")
         else:
             for receita in receitas:
                 print("--------------------------")
                 print(f"ID: {receita[0]}")
                 print(f"Descrição: {receita[1]}")
-                print(f"Valor: R$ {receita[2]:.2f}")
-                print(f"Categoria: {receita[3]}")
-                print(f"Data: {receita[4]}")
+                print(f"Categoria: {receita[2]}")
+                print(f"Data: {receita[3]}")
+                print(f"Valor: R$ {receita[4]:.2f}")
 
     elif opcao == "4":
         despesas = listar_despesas()
 
         print("\n===== DESPESAS =====")
 
-        if len(despesas) == 0:
+        if not despesas:
             print("Nenhuma despesa cadastrada.")
         else:
             for despesa in despesas:
                 print("--------------------------")
                 print(f"ID: {despesa[0]}")
                 print(f"Descrição: {despesa[1]}")
-                print(f"Valor: R$ {despesa[2]:.2f}")
-                print(f"Categoria: {despesa[3]}")
-                print(f"Data: {despesa[4]}")
+                print(f"Categoria: {despesa[2]}")
+                print(f"Data: {despesa[3]}")
+                print(f"Valor: R$ {despesa[4]:.2f}")
 
     elif opcao == "5":
         receitas = total_receitas()
@@ -86,23 +95,46 @@ while True:
 
     elif opcao == "6":
         texto = input("Pesquisar: ")
-
         receitas = pesquisar_receitas(texto)
 
         print("\n===== RESULTADO =====")
 
-        if len(receitas) == 0:
+        if not receitas:
             print("Nenhuma receita encontrada.")
         else:
             for receita in receitas:
                 print("--------------------------")
                 print(f"ID: {receita[0]}")
                 print(f"Descrição: {receita[1]}")
-                print(f"Valor: R$ {receita[2]:.2f}")
-                print(f"Categoria: {receita[3]}")
-                print(f"Data: {receita[4]}")
+                print(f"Categoria: {receita[2]}")
+                print(f"Data: {receita[3]}")
+                print(f"Valor: R$ {receita[4]:.2f}")
 
     elif opcao == "7":
+        id_receita = int(input("ID da receita: "))
+        descricao = input("Nova descrição: ")
+        categoria = input("Nova categoria: ")
+        data = input("Nova data (dd/mm/aaaa): ")
+        valor = float(input("Novo valor: "))
+        editar_receita(id_receita, descricao, categoria, data, valor)
+
+    elif opcao == "8":
+        id_despesa = int(input("ID da despesa: "))
+        descricao = input("Nova descrição: ")
+        categoria = input("Nova categoria: ")
+        data = input("Nova data (dd/mm/aaaa): ")
+        valor = float(input("Novo valor: "))
+        editar_despesa(id_despesa, descricao, categoria, data, valor)
+
+    elif opcao == "9":
+        id_receita = int(input("ID da receita: "))
+        excluir_receita(id_receita)
+
+    elif opcao == "10":
+        id_despesa = int(input("ID da despesa: "))
+        excluir_despesa(id_despesa)
+
+    elif opcao == "11":
         print("Até logo!")
         break
 
